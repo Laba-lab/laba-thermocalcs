@@ -2,7 +2,7 @@
 
 Thermodynamic process calculator for ideal gases (desktop program for Windows, macOS and Linux).
 
-Part of the **ThermoCalc** family of thermodynamic calculators by Josip Labetic: process calculator, ideal-gas cycles ([ThermoCycleCalc](../../../ThermoCycleCalc)), Rankine ([ThermoRankineCalc](../../../ThermoRankineCalc)) and refrigeration ([ThermoRefrigCalc](../../../ThermoRefrigCalc)). A browser version of this calculator is in the ThermoCalc web app: https://YOUR-APP-NAME.streamlit.app (replace with your address).
+Part of the **ThermoCalc** family of thermodynamic calculators by Josip Labetic: process calculator, ideal-gas cycles ([ThermoCycleCalc](../../../ThermoCycleCalc)), Rankine ([ThermoRankineCalc](../../../ThermoRankineCalc)) and refrigeration ([ThermoRefrigCalc](../../../ThermoRefrigCalc)). A browser version of this calculator is in the ThermoCalc web app: https://thermocalc-lab.streamlit.app
 
 ## Download
 
