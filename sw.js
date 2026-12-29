@@ -1,6 +1,6 @@
 // Minimal service worker: keeps the app shell (page and icons) available.
 // The calculators themselves need an internet connection.
-const CACHE = "laba-thermocalcs-shell-v1";
+const CACHE = "laba-thermocalcs-shell-v2";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",

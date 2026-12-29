@@ -24,6 +24,16 @@
     #app { position: fixed; inset: 0; top: env(safe-area-inset-top);
            width: 100%; height: calc(100% - env(safe-area-inset-top));
            border: 0; background: #fff; }
+
+    #install { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+               z-index: 10; display: none; align-items: center; gap: 10px; padding: 10px 12px;
+               background: #0f2b46; color: #fff; border-radius: 14px; font-family: system-ui, sans-serif;
+               font-size: 15px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+    #install img { width: 40px; height: 40px; border-radius: 9px; }
+    #install .txt { flex: 1; line-height: 1.25; }
+    #install button { border: 0; border-radius: 10px; padding: 9px 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    #installBtn { background: #ff9628; color: #1b1b1b; }
+    #installClose { background: transparent; color: #d6eaf8; padding: 9px 8px; }
   </style>
 </head>
 <body>
@@ -35,6 +45,13 @@
   </div>
   <iframe id="app" title="Laba ThermoCalcs" allow="clipboard-write; fullscreen"></iframe>
 
+  <div id="install">
+    <img src="icons/icon-192.png" alt="">
+    <div class="txt" id="installTxt"><strong>Install Laba ThermoCalcs</strong><br>Add it to your home screen.</div>
+    <button id="installBtn">Install</button>
+    <button id="installClose" aria-label="Close">&#10005;</button>
+  </div>
+
   <script>
     // Address of the deployed Streamlit app (edit this line)
     const APP_URL = "https://thermocalc-lab.streamlit.app/";
@@ -44,6 +61,36 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    }
+
+    // ---- Install banner ----
+    const box = document.getElementById("install");
+    const txt = document.getElementById("installTxt");
+    const btn = document.getElementById("installBtn");
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const dismissed = () => localStorage.getItem("installDismissed") === "1";
+    let deferred = null;
+
+    document.getElementById("installClose").onclick = () => {
+      box.style.display = "none"; localStorage.setItem("installDismissed", "1");
+    };
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferred = e;
+      if (!standalone && !dismissed()) box.style.display = "flex";
+    });
+    btn.onclick = async () => {
+      if (!deferred) return;
+      deferred.prompt(); await deferred.userChoice;
+      deferred = null; box.style.display = "none";
+    };
+    window.addEventListener("appinstalled", () => { box.style.display = "none"; });
+
+    // iPhone/iPad Safari has no install prompt: show the manual steps once
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS && !standalone && !dismissed()) {
+      txt.innerHTML = "<strong>Install Laba ThermoCalcs</strong><br>Tap the Share button, then <b>Add to Home Screen</b>.";
+      btn.style.display = "none"; box.style.display = "flex";
     }
   </script>
 </body>
