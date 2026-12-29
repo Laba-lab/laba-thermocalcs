@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Laba ThermoCalcs</title>
+  <meta name="description" content="Laba-lab thermodynamic calculators: processes, cycles, Rankine and refrigeration">
+  <meta name="theme-color" content="#0f2b46">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Laba Thermo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f2b46; }
+    body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+    #msg { position: fixed; inset: 0; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; color: #d6eaf8;
+           font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+    #msg img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 16px; }
+    #msg a { color: #ff9628; }
+    #app { position: fixed; inset: 0; top: env(safe-area-inset-top);
+           width: 100%; height: calc(100% - env(safe-area-inset-top));
+           border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div id="msg">
+    <img src="icons/icon-192.png" alt="Laba ThermoCalcs">
+    <div><strong>Laba ThermoCalcs</strong></div>
+    <div>Loading the calculators. If the app was idle, the first start can take about a minute.</div>
+    <p><a id="fallback" href="#">Open in the browser instead</a></p>
+  </div>
+  <iframe id="app" title="Laba ThermoCalcs" allow="clipboard-write; fullscreen"></iframe>
+
+  <script>
+    // Address of the deployed Streamlit app (edit this line)
+    const APP_URL = "https://YOUR-APP-NAME.streamlit.app/";
+
+    document.getElementById("fallback").href = APP_URL;
+    document.getElementById("app").src = APP_URL + "?embed=true";
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    }
+  </script>
+</body>
+</html>
